@@ -8,10 +8,10 @@ The project goals include are:
 * Localize: Now available in English, Spanish, German, Ukrainian, Dutch and Taiwanese Mandarin.
 
 More information: 
-* FAQ
-* POP Forums Version History
-* Live demo
-* Follow more on Jeff's blog
+* [[FAQ]]
+* [[POP Forums Version HistoryVersionHistory]]
+* [Live demo](http://popforums.com/Forums)
+* Follow more on [Jeff's blog](http://jeffputz.com/)
 
 Setup:
 
