@@ -1,4 +1,6 @@
-POP Forums v12 is a forum app for ASP.NET MVC used as the core for several sites maintained by the author. It is not a science project, but a long-term commitment to great community. 
+POP Forums v12 is a forum app for ASP.NET MVC used as the core for several sites maintained by the author. It is not a science project, but a long-term commitment to great community.
+
+_Thank you, CodePlex, for more than four great years, 8,000 downloads and 85,000 page views. You will be missed! (7/20/14)_
 
 The project goals include are: 
 * Use ASP.NET MVC, including a mobile interface.
