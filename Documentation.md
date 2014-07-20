@@ -25,40 +25,51 @@ This folder structure is intended to show you where to put stuff if you’re int
 
 * The PopForums.Web project is the template to use to include the forum in your app.
 * The PopForums.Web project has various folders that you’d expect in an MVC project: 
+
 ![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=471670)
+
 Also keep in mind that the /bin folder will contain several assemblies, including PopForums.dll, PopForums.Data.SqlSingleWebServer.dll, Ninject.dll and whatever the name of your Web project is. In our case, it’s PopForums.Web.dll.
 * Web.config will require a section declaration for popForums, as well as a connection string. The default looks like this: 
+
 ![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=471672)
 The main purpose of the popForums section is to choose a connection string. While the one included is fine for running on your local box, the commented out one is more typical for SQL Server.
 * While it’s already included, note that the web.config in /Areas/PopForums/Views sets a new base page type for Razor views:
-`<system.web.webPages.razor>
+```xml
+<system.web.webPages.razor>
     <host factoryType="System.Web.Mvc.MvcWebRazorHostFactory, System.Web.Mvc, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31BF3856AD364E35" />
     <pages pageBaseType="PopForums.Web.PopForumsRazorViewPage">
-        <namespaces>...`
+        <namespaces>...
+```
 
 * Attempt to run the app either locally, or in IIS, and go to the URL /Forums to see an error page. It will fail either because the database isn’t set up, or because it can’t connect to it. The biggest reason for failure is an incorrect connection string.
 * If you want to use the setup page (and you should), don’t run the SQL script. Once the POP Forums tables exist in the database, the setup page will tell you that you’re prohibited from going there.
 * Point the browser to /Forums/Setup now, and if your connection string is correct, you should see this page:
+
 ![](http://www.codeplex.com/download?ProjectName=popforums&DownloadId=226038)
+
 Here’s what each field does: 
-**Forum title:** This is what your forum will be called at the root, in an h1 tag. You can edit this (and everything else) later.
-**SMTP Server:** The host name of the server you’ll connect to for sending e-mail. Enabling this functionality on your server is beyond the scope of this document.
-**Port:** Typically 25, though some services (like Gmail) use others.
-**From e-mail address:** When a user receives e-mail from the forum, it will be “from” this address.
-**Use SSL:** Check if your server uses or requires SSL.
-**Use ESMTP for credentials:** Check this box if you have to authenticate with your server. Checking this makes the two boxes below it editable.
-**SMTP User:** User name (often the e-mail address) to authenticate with. Not editable unless the “Use ESMTP” box is checked.
-**SMTP Password:** Password to authenticate with. Not editable unless the “Use ESMTP” box is checked.
-**Time zone and Use daylight saving:** Determines how your forum should handle time. This will also be the time adjustment your admin account will use. Both can be changed later.
-**Display name:** How you want your name to appear in the forum.
-**E-mail:** The e-mail address you’ll use to login with.
-**Password:** The password you’ll use to login with.
+* **Forum title:** This is what your forum will be called at the root, in an h1 tag. You can edit this (and everything else) later.
+* **SMTP Server:** The host name of the server you’ll connect to for sending e-mail. Enabling this functionality on your server is beyond the scope of this document.
+* **Port:** Typically 25, though some services (like Gmail) use others.
+* **From e-mail address:** When a user receives e-mail from the forum, it will be “from” this address.
+* **Use SSL:** Check if your server uses or requires SSL.
+* **Use ESMTP for credentials:** Check this box if you have to authenticate with your server. Checking this makes the two boxes below it editable.
+* **SMTP User:** User name (often the e-mail address) to authenticate with. Not editable unless the “Use ESMTP” box is checked.
+* **SMTP Password:** Password to authenticate with. Not editable unless the “Use ESMTP” box is checked.
+* **Time zone and Use daylight saving:** Determines how your forum should handle time. This will also be the time adjustment your admin account will use. Both can be changed later.
+* **Display name:** How you want your name to appear in the forum.
+* **E-mail:** The e-mail address you’ll use to login with.
+* **Password:** The password you’ll use to login with.
 * If you typed everything you need correctly, you should see a happy result, otherwise you’ll see a stack trace and exception. Here’s the happy face: 
+
 ![](http://www.codeplex.com/download?ProjectName=popforums&DownloadId=226040)
+
 * From here, you can follow the link to the admin home page and add categories and forums. You’ll be logged in as the user you created, and that account will be part of the Admin and Moderator roles.
 * Once you’ve added some forums on the “Forums” admin page, you can go to /Forums to start posting.
 * If you want to test your e-mail setup, go to /Forums/Account/Forgot and enter your e-mail address. Failures are also logged in the error log, which is found in the admin area.
+
 ![](http://www.codeplex.com/download?ProjectName=popforums&DownloadId=226042)
+
 * For future reference, you can revisit the admin area at /Forums/Admin
 
 ## Integration
@@ -75,7 +86,9 @@ PopForumsActivation.StartServices() starts up several “backend services.” Th
 
 Starting in v10, you no longer have to use Ninject as the default dependency resolver. In the event you’d like to use this container anyway, add this to your Application_Start() (you’ll need using statements to PopForums.Configuration and PopForums.Web):
 
-`DependencyResolver.SetResolver(new NinjectDependencyResolver(PopForumsActivation.Kernel));`
+```c#
+DependencyResolver.SetResolver(new NinjectDependencyResolver(PopForumsActivation.Kernel));
+```
 
 To use the real-time special sauce, we have to invoke SignalR’s MapSingalR() extension method. This makes the script reference to ~/signalr/hubs actually work.
 
