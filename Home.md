@@ -9,7 +9,7 @@ The project goals include are:
 
 More information: 
 * [[FAQ]]
-* [[POP Forums Version History|VersionHistory]]
+* [[POP Forums Version History|Version-History]]
 * [Live demo](http://popforums.com/Forums)
 * Follow more on [Jeff's blog](http://jeffputz.com/)
 
