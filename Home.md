@@ -15,7 +15,7 @@ More information:
 
 Setup:
 
-To set it up, check the installation instructions in the documentation section.
+To set it up, check the installation instructions in the [[Documentation]] section. See also: [[The Scoring Game]].
 
 Read the post on how to use the Scoring Game in your ASP.NET MVC app.
 
