@@ -1,3 +1,5 @@
+_Note: If you're cloning the current source, there is a whole lot there that isn't in the v12 release. Use that at your own risk, but I'll get some documentation around it when it's closer to release._
+
 POP Forums v12 is a forum app for ASP.NET MVC used as the core for several sites maintained by the author. It is not a science project, but a long-term commitment to great community.
 
 _Thank you, CodePlex, for more than four great years, 8,000 downloads and 85,000 page views. You will be missed! (7/20/14)_
