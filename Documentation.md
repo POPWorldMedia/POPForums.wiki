@@ -1,14 +1,14 @@
 # Documentation
 
-POP Forums v12 attempts to not get in the way of your application, by designating its views inside of an MVC area. As of v10, it no longer relies on MVC’s dependency injection resolver, though you may use POP Forums’ instance of Ninject, if you want. Beyond that, you can choose whether or not you want the forum’s authorization to work everywhere, or just in controllers and actions for the forum. You can find more details in the integration section below.
+POP Forums v13 attempts to not get in the way of your application, by designating its views inside of an MVC area. As of v10, it no longer relies on MVC’s dependency injection resolver, though you may use POP Forums’ instance of StructureMap, if you want. Beyond that, you can choose whether or not you want the forum’s authorization to work everywhere, or just in controllers and actions for the forum. You can find more details in the integration section below.
 
 How to use [[The Scoring Game]] in your own MVC application.
 
 ## Upgrading?
 
-This release has data changes. Run the PopForums9.2andLaterto12.0.sql script against your database, which is found in the PopForums.Data.SqlSingleWebServer project.
+This release has data changes. Run the PopForums12.xto13.0.sql script against your database, which is found in the PopForums.Data.SqlSingleWebServer project.
 
-Be sure to follow the MVC 5 project upgrade instructions from Microsoft.
+Be sure to follow the MVC 5 project upgrade instructions from Microsoft if you're going to MVC5.
 
 ## Installation
 
@@ -28,7 +28,7 @@ This folder structure is intended to show you where to put stuff if you’re int
 
 ![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=471670)
 
-Also keep in mind that the /bin folder will contain several assemblies, including PopForums.dll, PopForums.Data.SqlSingleWebServer.dll, Ninject.dll and whatever the name of your Web project is. In our case, it’s PopForums.Web.dll.
+Also keep in mind that the /bin folder will contain several assemblies, including PopForums.dll, PopForums.Data.SqlSingleWebServer.dll and whatever the name of your Web project is. In our case, it’s PopForums.Web.dll.
 * Web.config will require a section declaration for popForums, as well as a connection string. The default looks like this: 
 
 ![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=471672)
