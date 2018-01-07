@@ -1,3 +1,5 @@
+_Note: All of the existing documentation is for v13, which was the last stable release on the "old" ASP.NET MVC platform. The next bits, v14, are based on ASP.NET Core, presumably set to release some time after ASP.NET Core v2.1 is released. Docs will follow._
+
 POP Forums v13 is a forum app for ASP.NET MVC used as the core for several sites maintained by the author. It is not a science project, but a long-term commitment to great community.
 
 _Thank you, CodePlex, for more than four great years, 8,000 downloads and 85,000 page views. You will be missed! (7/20/14)_
