@@ -1,23 +1,22 @@
-# Documentation
+# Start Here
 
-POP Forums v13 attempts to not get in the way of your application, by designating its views inside of an MVC area. As of v10, it no longer relies on MVC’s dependency injection resolver, though you may use POP Forums’ instance of StructureMap, if you want. Beyond that, you can choose whether or not you want the forum’s authorization to work everywhere, or just in controllers and actions for the forum. You can find more details in the integration section below.
+POP Forums v14 attempts to not get in the way of your application, by designating its views inside of an MVC area. You can choose whether or not you want the forum’s authorization. You can find more details in the integration section below.
 
 How to use [[The Scoring Game]] in your own MVC application.
 
 ## Upgrading?
 
-This release has data changes. Run the PopForums12.xto13.0.sql script against your database, which is found in the PopForums.Data.SqlSingleWebServer project.
+This release has data changes. Run the PopForums13to14.sql script against your database, which is found in the `PopForums.Sql` project.
 
-Be sure to follow the MVC 5 project upgrade instructions from Microsoft if you're going to MVC5.
+Updating your app from the legacy ASP.NET MVC world to ASP.NET Core is non-trivial, and well beyond the scope of this documentation.
 
 ## Installation
 
 POP Forums tries to make installation as low-friction as possible. Here’s how to do it:
 
-* Download the latest source code from CodePlex. Build it, if necessary.
-* Seriously, you have to build the app in Visual Studio.
-* The project files require Visual Studio 2013, or 2012 with update 4.
-* This project is built on .NET 4.5.1, and MVC 5.
+* Download the latest source code from GitHub. Build it.
+* The project files require an up to date version of Visual Studio 2017. It also appears to build in Visual Studio for Mac and Jetbrains' Rider.
+* This project is built on ASP.NET Core v2.1.0.
 
 ## Folder Structure
 
@@ -25,8 +24,6 @@ This folder structure is intended to show you where to put stuff if you’re int
 
 * The PopForums.Web project is the template to use to include the forum in your app.
 * The PopForums.Web project has various folders that you’d expect in an MVC project: 
-
-![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=471670)
 
 Also keep in mind that the /bin folder will contain several assemblies, including PopForums.dll, PopForums.Data.SqlSingleWebServer.dll and whatever the name of your Web project is. In our case, it’s PopForums.Web.dll.
 * Web.config will require a section declaration for popForums, as well as a connection string. The default looks like this: 
