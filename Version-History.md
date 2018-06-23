@@ -5,7 +5,7 @@ Here's a partial version history that shows how POP Forums has evolved over the 
 ## Version 14.0.0 (x/x/18)
 
 * Port of v13 from ASP.NET MVC to ASP.NET Core v2.1.0.
-** While there are generally no new features in this version, there are a number of architectural changes and updates to current libraries (including the client side).
+* While there are generally no new features in this version, there are a number of architectural changes and updates to current libraries (including the client side).
 
 ## Version 13.0.0 (2/14/15)
 
