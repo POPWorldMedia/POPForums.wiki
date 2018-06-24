@@ -12,37 +12,34 @@ Updating your app from the legacy ASP.NET MVC world to ASP.NET Core is non-trivi
 
 ## Installation
 
-POP Forums tries to make installation as low-friction as possible. Here’s how to do it:
-
 * Download the latest source code from GitHub. Build it.
-* The project files require an up to date version of Visual Studio 2017. It also appears to build in Visual Studio for Mac and Jetbrains' Rider.
+* The project files require an up-to-date version of Visual Studio 2017. It also appears to build in Visual Studio for Mac and Jetbrains' Rider.
 * This project is built on ASP.NET Core v2.1.0.
-
-## Folder Structure
-
-This folder structure is intended to show you where to put stuff if you’re integrating the forum into your own app. The PopForums.Web project will actually run as-is in the download.
-
-* The PopForums.Web project is the template to use to include the forum in your app.
-* The PopForums.Web project has various folders that you’d expect in an MVC project: 
-
-Also keep in mind that the /bin folder will contain several assemblies, including PopForums.dll, PopForums.Data.SqlSingleWebServer.dll and whatever the name of your Web project is. In our case, it’s PopForums.Web.dll.
-* Web.config will require a section declaration for popForums, as well as a connection string. The default looks like this: 
-
-![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=471672)
-The main purpose of the popForums section is to choose a connection string. While the one included is fine for running on your local box, the commented out one is more typical for SQL Server.
-* While it’s already included, note that the web.config in /Areas/PopForums/Views sets a new base page type for Razor views:
-```xml
-<system.web.webPages.razor>
-    <host factoryType="System.Web.Mvc.MvcWebRazorHostFactory, System.Web.Mvc, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31BF3856AD364E35" />
-    <pages pageBaseType="PopForums.Web.PopForumsRazorViewPage">
-        <namespaces>...
+* The `PopForums.Web` project is the template to use to include the forum in your app. It references `PopForums.Mvc`, which contains all of the web app-specific code. `PopForums.Sql` concerns itself only with data, while `PopForums` works entirely with business logic and defines interfaces used in the upstream projects. `PopForums.AzureKit` contains a number of items to facilitate using various Azure services.
+* `PopForums.json`, in the root of the web project, is the basic configuration file for POP Forums. It works like any other config file in ASP.NET Core, so when you're running in Azure, you can use the colon notation in the App Service application settings to set these values (i.e., `PopForums:Cache:Seconds` as the key).
+```js
+{
+	"PopForums": {
+		"Database": {
+			"ConnectionString": "server=localhost;Database=popforums14;Trusted_Connection=True;"
+		},
+		"Cache": {
+			"Seconds": 180,
+			"ConnectionString": "127.0.0.1:6379,abortConnect=false", // used for Redis cache in AzureKit
+			"ForceLocalOnly": false // used for Redis cache in AzureKit
+		},
+		"Search": { // used for Azure Search in AzureKit
+			"Url": "popforumsdev",
+			"Key": "99011A70D3D50D251B0A6141A97B40E7"
+		}
+	}
+}
 ```
-
 * Attempt to run the app either locally, or in IIS, and go to the URL /Forums to see an error page. It will fail either because the database isn’t set up, or because it can’t connect to it. The biggest reason for failure is an incorrect connection string.
 * If you want to use the setup page (and you should), don’t run the SQL script. Once the POP Forums tables exist in the database, the setup page will tell you that you’re prohibited from going there.
-* Point the browser to /Forums/Setup now, and if your connection string is correct, you should see this page:
+* Point the browser to /Forums/Setup now, and if your connection string is correct, you should see a page with some of the basic fields to set up.
 
-![](http://www.codeplex.com/download?ProjectName=popforums&DownloadId=226038)
+-----------------------------------------------------------------
 
 Here’s what each field does: 
 * **Forum title:** This is what your forum will be called at the root, in an h1 tag. You can edit this (and everything else) later.
