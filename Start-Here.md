@@ -39,6 +39,7 @@ Updating your app from the legacy ASP.NET MVC world to ASP.NET Core is non-trivi
 * If you want to use the setup page (and you should), don’t run the SQL script. Once the POP Forums tables exist in the database, the setup page will tell you that you’re prohibited from going there.
 * Point the browser to /Forums/Setup now, and if your connection string is correct, you should see a page with some of the basic fields to set up.
 
+end of edits for v14. Setup is still broken.
 -----------------------------------------------------------------
 
 Here’s what each field does: 
