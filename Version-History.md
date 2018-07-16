@@ -2,10 +2,10 @@
 
 Here's a partial version history that shows how POP Forums has evolved over the years. It's fun to look back at some of the things we now take for granted in a forum app.
 
-## Version 14.0.0 (x/x/18)
+## Version 14.0.0 (7/15/18)
 
-* Port of v13 from ASP.NET MVC to ASP.NET Core v2.1.0.
-* While there are generally no new features in this version, there are a number of architectural changes and updates to current libraries (including the client side).
+* This is a port of v13 to ASP.NET Core v2.1.0. It's mostly intended to achieve feature parity.
+* Experimental AzureKit allows for multi-instance use and scaling.
 
 ## Version 13.0.0 (2/14/15)
 
