@@ -2,7 +2,7 @@
 
 POP Forums v14 attempts to not get in the way of your application, by designating its views inside of an MVC area. You can choose whether or not you want the forum’s authorization. You can find more details in the integration section below.
 
-How to use [[The Scoring Game]] in your own MVC application.
+How to use [[The Scoring Game]] in your own application.
 
 ## Upgrading?
 
@@ -39,9 +39,6 @@ Updating your app from the legacy ASP.NET MVC world to ASP.NET Core is non-trivi
 * If you want to use the setup page (and you should), don’t run the SQL script. Once the POP Forums tables exist in the database, the setup page will tell you that you’re prohibited from going there.
 * Point the browser to /Forums/Setup now, and if your connection string is correct, you should see a page with some of the basic fields to set up.
 
-end of edits for v14. Setup is still broken.
------------------------------------------------------------------
-
 Here’s what each field does: 
 * **Forum title:** This is what your forum will be called at the root, in an h1 tag. You can edit this (and everything else) later.
 * **SMTP Server:** The host name of the server you’ll connect to for sending e-mail. Enabling this functionality on your server is beyond the scope of this document.
@@ -55,42 +52,15 @@ Here’s what each field does:
 * **Display name:** How you want your name to appear in the forum.
 * **E-mail:** The e-mail address you’ll use to login with.
 * **Password:** The password you’ll use to login with.
-* If you typed everything you need correctly, you should see a happy result, otherwise you’ll see a stack trace and exception. Here’s the happy face: 
-
-![](http://www.codeplex.com/download?ProjectName=popforums&DownloadId=226040)
-
+* If you typed everything you need correctly, you should see a happy result, otherwise you’ll see a stack trace and exception.
+* Restart the app.
 * From here, you can follow the link to the admin home page and add categories and forums. You’ll be logged in as the user you created, and that account will be part of the Admin and Moderator roles.
 * Once you’ve added some forums on the “Forums” admin page, you can go to /Forums to start posting.
 * If you want to test your e-mail setup, go to /Forums/Account/Forgot and enter your e-mail address. Failures are also logged in the error log, which is found in the admin area.
-
-![](http://www.codeplex.com/download?ProjectName=popforums&DownloadId=226042)
-
 * For future reference, you can revisit the admin area at /Forums/Admin
 
 ## Integration
 
-Aside from the entry in web.config, POP Forums requires only a few lines of code to get it working in your app. These can be found in global.asax.cs and Startup.cs, which is a new convention used in apps using OWIN components:
+The `PopForums.Web` project is the template you can use as the basis for your own POP Forums apps. The app uses the standard claims-based authentication, but it does not use Identity or Entity Framework. When you're logged in, you'll find the identity of the user on the User property of the controller as expected. The `PopForumsAuthorizationMiddleware` loads user and profile data into the request pipeline, so it can be loaded once and used throughout the request lifecycle.
 
-![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=765799)
-
-![](http://download-codeplex.sec.s-msft.com/Download?ProjectName=popforums&DownloadId=765801)
-
-The comments in this file generally explain what’s going on. You can choose to call one of two static methods on PopForums.Web.PopForumsActiviation, which will apply a global filter to MVC actions in order to set up the IPrincipal object in the request as a PopForums.Models.User. Use the second variety if you want it to apply to all of your app.
-
-PopForumsActivation.StartServices() starts up several “backend services.” These aren’t services in the strict sense of the word, since they run in the context of your site, but they work to send queued e-mail, manage user sessions, index thread for the search engine and run calculations on scoring game points. These used to be started automatically, but now this call is required to start them. This is to facilitate a future version which allow these services to run independently of any Web context.
-
-Starting in v10, you no longer have to use StructureMap as the default dependency resolver. In the event you’d like to use this container anyway, add this to your Application_Start() (you’ll need using statements to PopForums.Configuration and PopForums.Web):
-
-```c#
-var resolver = new StructureMapDependencyResolver(PopForumsActivation.Container);
-DependencyResolver.SetResolver(resolver);
-GlobalConfiguration.Configuration.DependencyResolver = resolver;
-```
-
-To use the real-time special sauce, we have to invoke SignalR’s MapSingalR() extension method. This makes the script reference to ~/signalr/hubs actually work.
-
-Finally, we call the RegisterRoutes() method that comes in the stock MVC global.asax. It’s important that AreaRegistration.RegisterAllAreas() be called after the various activation methods, but before the routes are declared.
-
-So what’s going on under the covers? Take a look at PopForums.Web.PopForumsActiviation, and you’ll see that it uses the PreApplicationStartMethod attribute to call an initialization method when the app starts. This sets up the StructureMap container.
-
-The SetUserAttribute() method (and its global variation) install plumbing that in some way mimics the way we’d use an HttpModule back in the day, to set the user on the HttpContext for every request using a forum action method (or all app action methods, in the global variation). Check PopForums.Web.PopForumsUserAttribute for a deeper dive, but basically it checks for a forms authentication cookie, and if found, tries to put the user object on the HttpContext for use around the app, complete with roles. It’s also the point at which session information is maintained, updating user records with a new time stamp and making the user appear “online” on the forum home page.
+Accessing the user data can be achieved via an instance of `IUserRetrievalShim`, which you can inject into your dependency chain. From a controller, simply call `_userRetrievalShim.GetUser(HttpContext)` to get the fully hydrated POP Forums `User`, or `_userRetrievalShim.GetProfile(HttpContext)` to get the profile. Under the hood, these are stored in the `Items` collection of the current `HttpContext`.
