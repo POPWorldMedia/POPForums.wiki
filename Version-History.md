@@ -34,7 +34,7 @@ Here's a partial version history that shows how POP Forums has evolved over the 
 * Disable submit buttons on new topics/replies for mobile views. #121: Port the submit button disable for posts in mobile view
 * Fixed mobile view of edit doesn't parse text for overridden mobile mode. #123: Mobile post edit view has HTML, save doesn't persist line breaks
 
-##Version 12.0.0 (12/8/13)
+## Version 12.0.0 (12/8/13)
 
 * Updated to use .NET 4.5.1 and MVC 5, including the latest library code (jQuery, SignalR, OWIN, etc.)
 * User passwords now include per-user salt, backward compatible to existing user data. #120: Salt passwords by user
@@ -42,16 +42,16 @@ Here's a partial version history that shows how POP Forums has evolved over the 
 * YouTube URL's not formatted as hyperlinks converted to embedded video, provided images are allowed in posts. #116: Parse YouTube URL's to convert into YouTube iframes
 * Controller dependencies converted to private members. #115: Refactor controller dependencies to private members
 
-##Version 11.1.0 (9/4/13)
+## Version 11.1.0 (9/4/13)
 
 * Added Ukrainian to supported languages. Also includes English, Spanish, German and Dutch.
 * Fixed issue #115: Mobile view allows double post.
 
-##Version 11.0.1 (5/15/13)
+## Version 11.0.1 (5/15/13)
 
 * Fix for issue #113: User can post in closed topic via mobile views.
 
-##Version 11.0.0 (4/17/13)
+## Version 11.0.0 (4/17/13)
 
 * Updated to use v4.5 of .NET.
 * External references now use NuGet.
@@ -214,9 +214,9 @@ This update has no UI component or data changes. It only addresses the following
 * Removed "requires AspMail" from admin page.
 * Moderator IP view spans all pages in thread.
 * Manage e-mail notification page reformatted.
-* Double carriage returns now parsed as <p> tags.
+* Double carriage returns now parsed as p tags.
 * Fixed CDONTS mailer for compatibility with settings of other components.
-* Fixed <br> unparsing with forum code off.
+* Fixed br unparsing with forum code off.
 
 ## Version 4.0 (1/8/01)
 
