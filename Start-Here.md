@@ -65,9 +65,17 @@ The `PopForums.Web` project is the template you can use as the basis for your ow
 
 Accessing the user data can be achieved via an instance of `IUserRetrievalShim`, which you can inject into your dependency chain. From a controller, simply call `_userRetrievalShim.GetUser(HttpContext)` to get the fully hydrated POP Forums `User`, or `_userRetrievalShim.GetProfile(HttpContext)` to get the profile. Under the hood, these are stored in the `Items` collection of the current `HttpContext`.
 
-### Integration via NuGet
+### Integration via NuGet and npm
 
 If you're not interested in altering the app, you can also reference the compiled assemblies, including the MVC area compiled as a Razor Class Library. You'll still need the `Startup.cs` plumbing and script references, but it's less building.
 
 The CI build packages can be obtained by a MyGet feed:
-https://www.myget.org/F/popforums/api/v3/index.json
+* https://www.myget.org/F/popforums/api/v3/index.json
+
+For release version packages instead of the CI build, you'll need the following packages from the production NuGet feed:
+* `PopForums.Mvc` - The MVC app (includes reference to the main `PopForums` package)
+* `PopForums.Sql` - The SQL Server data plumbing
+
+For the script, CSS and graphic assets, you'll need this npm package:
+* `@popworldmedia/popforums`
+Drill down into the package to find the folder with the script, CSS and assets and use your build automation to copy it to `webprojectname\wwwroot\lib\PopForums`.
