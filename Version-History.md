@@ -2,6 +2,14 @@
 
 Here's a partial version history that shows how POP Forums has evolved over the years. It's fun to look back at some of the things we now take for granted in a forum app.
 
+## Version 14.1.0 (12/9/18)
+
+* Update to .Net Core v2.2.
+* General package updates.
+* Move all MVC views to a project that can be published as a Razor class library package.
+* Remove ability to resize images in TinyMCE editor, since attributes are ignored anyway.
+* Bug: for pager links in faves and subs (#90 and #91).
+
 ## Version 14.0.0 (7/15/18)
 
 * This is a port of v13 to ASP.NET Core v2.1.0. It's mostly intended to achieve feature parity.
