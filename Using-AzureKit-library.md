@@ -71,6 +71,8 @@ You'll also need to add a connection string to your Azure Storage account:
 ```
 Look at the documentation to see how to provision and deploy Azure Functions, and apply that new knowledge to deploy the `PopForums.AzureKit.Functions` project. (Defining what Azure Functions are is beyond the scope of this documentation.) You should avoid committing any connection secrets to configuration in source control. See the section above about configuration, and make sure that your Functions have the same settings as your web app.
 
+The connection string for using the local Azure storage emulator is `UseDevelopmentStorage=true`.
+
 ## Using Azure Search
 
 Use this in your startup configuration:
