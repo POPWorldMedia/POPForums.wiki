@@ -1,7 +1,7 @@
 # Using AzureKit library
 The `PopForums.AzureKit` library makes it possible to wire up the following scenarios:
 * Using Redis for caching (not dependent on Azure specifically)
-* Using Azure Storage queues to queue work for search indexing, emailing and scoring game award calculation
+* Using Azure Storage queues and Functions to queue work for search indexing, emailing and scoring game award calculation
 * Using Azure Search
 
 ## Using Redis for caching
@@ -39,3 +39,29 @@ You'll also need to setup some values in the `PopForums.json` configuration file
 This version of `ICacheHelper` is actually a two-level cache. The data is stored locally in the instance memory of the web app, as well as Redis, because it's still faster if it can avoid calling over the wire. Invalidation of data is handled over Redis' built-in communication channels. So if you update something with a particular cache key, Redis will notify all nodes to invalidate any local value they have.
 
 If you want to prefix cache keys with a specific string, you can do that by using the dependency injection to replace the default `ITenantService` and implementing its `GetTenant()` method. The default implementation simply returns an empty string.
+
+To run Redis locally, consider using Docker. It only takes a few minutes to setup. Use the Google to figure that out.
+
+## Using Azure Storage queues and Functions
+Azure Storage queues can be used instead of using SQL tables. Using SQL for this is not inherently bad, and honestly the volume of queued things in POP Forums probably never gets huge even on a busy forum, with queues you get some of the magic of triggering Azure Functions, for example. These are most logically used when you have functions.
+
+To enable queue usage, use this in your start up config:
+
+```
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddPopForumsAzureFunctionsAndQueues();
+...
+```
+
+It's important to _not_ have `services.AddPopForumsBackgroundServices();` in your startup, because this would run the background services in the context of the web app. You don't want that, because you're going to run them in Azure Functions.
+
+You'll also need to add a connection string to your Azure Storage account:
+
+```
+{
+  "PopForums": {
+    "Queue": {
+      "ConnectionString": "DefaultEndpointsProtocol=https;AccountName=youraccountname;AccountKey=xxxYourAccountKeyxxx=="
+...
+```
