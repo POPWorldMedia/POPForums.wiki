@@ -4,6 +4,10 @@ The `PopForums.AzureKit` library makes it possible to wire up the following scen
 * Using Azure Storage queues and Functions to queue work for search indexing, emailing and scoring game award calculation
 * Using Azure Search
 
+## Configuration with Azure App Services and Azure Functions
+
+The POP Forums configuration system uses the PopForums.json file, but adhere's to the overriding system implemented via environment variables. This by extension means that you can set these values in the Application Settings section of the Azure portal for App Services and Functions. It uses the colon notation that you may be familiar with. For example, use `PopForums:Queue:ConnectionString` to correspond to the hierarchy of the PopForums.json file.
+
 ## Using Redis for caching
 Redis is a great tool for caching data for a stand-alone instance of the app or between many nodes. The default caching provided by the `PopForms.Sql` implementation uses in-memory cache in the app instance itself, which doesn't work when you have many nodes (that is, several web heads running behind a load balancer, like a scaled-out Azure App Service). Redis helps by caching data in a "neutral" location between these nodes.
 
@@ -65,3 +69,29 @@ You'll also need to add a connection string to your Azure Storage account:
       "ConnectionString": "DefaultEndpointsProtocol=https;AccountName=youraccountname;AccountKey=xxxYourAccountKeyxxx=="
 ...
 ```
+Look at the documentation to see how to provision and deploy Azure Functions, and apply that new knowledge to deploy the `PopForums.AzureKit.Functions` project. (Defining what Azure Functions are is beyond the scope of this documentation.) You should avoid committing any connection secrets to configuration in source control. See the section above about configuration, and make sure that your Functions have the same settings as your web app.
+
+## Using Azure Search
+
+Use this in your startup configuration:
+
+```
+public void ConfigureServices(IServiceCollection services)
+{
+	services.AddPopForumsAzureSearch();
+...
+```
+Under the hood, this replaces the `PopForums.Sql` implementation of the search interfaces with those used for Azure Search.
+
+You'll also need to setup the right configuration values:
+
+```
+{
+  "PopForums": {
+    "Search": {
+      "Url": "mysearch",
+      "Key": "99011A70D3D50D251B0A6141A97B40E7"
+    },
+```
+* `Url`: The subdomain for Azure Search
+* `Key`: A key provisioned by the portal to connect to Azure Search
