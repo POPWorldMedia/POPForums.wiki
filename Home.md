@@ -1,3 +1,5 @@
+_Note: Wiki docs are being adapted and migrated for the forthcoming v15._
+
 POP Forums v14 is a forum app for ASP.NET Core, used as the base for several sites maintained by the author. It is not a science project, but a long-term commitment to great community.
 
 The project goals include are: 
