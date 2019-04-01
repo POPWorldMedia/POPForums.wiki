@@ -10,6 +10,13 @@ This release has data changes. Run the PopForums13to14.sql script against your d
 
 Updating your app from the legacy ASP.NET MVC world to ASP.NET Core is non-trivial, and well beyond the scope of this documentation.
 
+## Prerequisites
+You'll need the following locally:
+* Visual Studio 2017 or later, with the Azure workload
+* Node.js (comes with npm)
+* SQL Server Developer
+* Optionally, Docker if you intend to run Redis, ElasticSearch, etc.
+
 ## Installation
 
 * Download the latest source code from GitHub. Build it.
@@ -38,6 +45,8 @@ Updating your app from the legacy ASP.NET MVC world to ASP.NET Core is non-trivi
 * Attempt to run the app either locally, or in IIS, and go to the URL /Forums to see an error page. It will fail either because the database isn’t set up, or because it can’t connect to it. The biggest reason for failure is an incorrect connection string.
 * If you want to use the setup page (and you should), don’t run the SQL script. Once the POP Forums tables exist in the database, the setup page will tell you that you’re prohibited from going there.
 * Point the browser to /Forums/Setup now, and if your connection string is correct, you should see a page with some of the basic fields to set up.
+* Building requires that you have Node.js (and therefore npm) installed to get the client side references and run Gulp tasks to copy them to the wwwroot folder. If you run the app and the scripts and CSS are broken, it's because you don't have this. To troubleshoot Gulp action, right-click `gulpfile.js` in the web project and choose "Task Runner Explorer."
+* If you're using Azure functions in the background, instead of embedding the background work in the web app (see "Using AzureKit"), you'll want to run multiple startup projects, specifically the `PopForums.Web` and `PopForums.AzureKit.Functions`.
 
 Here’s what each field does: 
 * **Forum title:** This is what your forum will be called at the root, in an h1 tag. You can edit this (and everything else) later.
