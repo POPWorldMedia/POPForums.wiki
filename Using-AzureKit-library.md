@@ -12,8 +12,8 @@ The POP Forums configuration system uses the PopForums.json file, but adhere's t
 
 ## Irrelevant settings when using Azure Functions
 
-Once you get the background stuff out of the web app context, some of the configuration options in the admin no longer are applicable.
-* In email: The sending interval and mailer quantity no longer matter, because the functions only respond when there's something in the queue, and scale as necessary.
+Once you get the background stuff out of the web app context, some of the configuration options in the admin are no longer are applicable.
+* In email: The sending interval and mailer quantity no longer matter, because the functions only respond when there's something in the queue, and scale as necessary. You may need to limit the number of instances via host.json or the Azure portal if your email service provider throttles your email delivery.
 * In search: The search indexing interval only reacts when something is queued (like email). Furthermore, if you use Azure Search or ElasticSearch, the junk words no longer apply, as these indexing strategies are handled by the appropriate service.
 * In scoring game: The interval is again irrelevant because of the queue.
 
