@@ -91,7 +91,7 @@ The connection string for using the local Azure storage emulator is `UseDevelopm
 
 ## Using Azure Search
 
-Use this in your startup configuration:
+Use this in your startup configuration if you're using web in-process search indexing:
 
 ```
 public void ConfigureServices(IServiceCollection services)
@@ -101,6 +101,8 @@ public void ConfigureServices(IServiceCollection services)
 ```
 Under the hood, this replaces the `PopForums.Sql` implementation of the search interfaces with those used for Azure Search.
 
+For use in the Azure functions, you'll need to set the `PopForums:Search:Provider` setting in the portal blade for the functions to `azuresearch`.
+
 You'll also need to setup the right configuration values:
 
 ```
@@ -108,8 +110,10 @@ You'll also need to setup the right configuration values:
   "PopForums": {
     "Search": {
       "Url": "mysearch",
-      "Key": "99011A70D3D50D251B0A6141A97B40E7"
+      "Key": "99011A70D3D50D251B0A6141A97B40E7",
+      "Provider": ""
     },
 ```
 * `Url`: The subdomain for Azure Search
 * `Key`: A key provisioned by the portal to connect to Azure Search
+* `Provider`: This is optional and not actually implemented anywhere other than in our Azure Functions example project, where it's used to switch between `elasticsearch`, `azuresearch` and the default bits in the `PopForums.Sql` library.
