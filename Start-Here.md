@@ -1,12 +1,12 @@
 # Start Here
 
-POP Forums v14 attempts to not get in the way of your application, by designating its views inside of an MVC area. You can choose whether or not you want the forum’s authorization. You can find more details in the integration section below.
+POP Forums attempts to not get in the way of your application, by designating its views inside of an MVC area.
 
 How to use [[The Scoring Game]] in your own application.
 
 ## Upgrading?
 
-This release has data changes. Run the PopForums13to14.sql script against your database, which is found in the `PopForums.Sql` project.
+This release has data changes. Run the PopForums14to15.sql script against your database, which is found in the `PopForums.Sql` project.
 
 Updating your app from the legacy ASP.NET MVC world to ASP.NET Core is non-trivial, and well beyond the scope of this documentation.
 
@@ -21,7 +21,7 @@ You'll need the following locally:
 
 * Download the latest source code from GitHub. Build it.
 * The project files require an up-to-date version of Visual Studio 2017 or later. It also appears to build in Visual Studio for Mac and Jetbrains' Rider.
-* This project is built on ASP.NET Core v2.2.0.
+* This project is built on ASP.NET Core v2.2.0. Make sure you have the required SDK installed.
 * The `PopForums.Web` project is the template to use to include the forum in your app. It references `PopForums.Mvc`, which contains all of the web app-specific code. `PopForums.Sql` concerns itself only with data, while `PopForums` works entirely with business logic and defines interfaces used in the upstream projects. `PopForums.AzureKit` contains a number of items to facilitate using various Azure services. `PopForums.AwsKit` contains an ElasticSearch implementation.
 * `PopForums.json`, in the root of the web project, is the basic configuration file for POP Forums. It works like any other config file in ASP.NET Core, so when you're running in Azure, you can use the colon notation in the App Service application settings to set these values (i.e., `PopForums:Cache:Seconds` as the key).
 ```js
