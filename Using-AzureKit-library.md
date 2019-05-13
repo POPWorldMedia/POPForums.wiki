@@ -17,6 +17,13 @@ Once you get the background stuff out of the web app context, some of the config
 * In search: The search indexing interval only reacts when something is queued (like email). Furthermore, if you use Azure Search or ElasticSearch, the junk words no longer apply, as these indexing strategies are handled by the appropriate service.
 * In scoring game: The interval is again irrelevant because of the queue.
 
+## Running locally
+Unfortunately, you can't quite run everything in this stack locally, but it's close. Here's the breakdown:
+* Redis is easy to run locally using a Docker container.
+* Azure Storage (for queues) can be simulated locally running the Azure Storage Emulator on Windows, or [Azurite](https://github.com/azure/azurite) on Mac.
+* Azure Functions CLI runs on Windows and Mac.
+* Azure Search only runs in Azure.
+
 ## Using Redis for caching
 Redis is a great tool for caching data for a stand-alone instance of the app or between many nodes. The default caching provided by the `PopForms.Sql` implementation uses in-memory cache in the app instance itself, which doesn't work when you have many nodes (that is, several web heads running behind a load balancer, like a scaled-out Azure App Service). Redis helps by caching data in a "neutral" location between these nodes.
 
