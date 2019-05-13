@@ -20,9 +20,9 @@ You'll need the following locally:
 ## Installation
 
 * Download the latest source code from GitHub. Build it.
-* The project files require an up-to-date version of Visual Studio 2017. It also appears to build in Visual Studio for Mac and Jetbrains' Rider.
-* This project is built on ASP.NET Core v2.1.0.
-* The `PopForums.Web` project is the template to use to include the forum in your app. It references `PopForums.Mvc`, which contains all of the web app-specific code. `PopForums.Sql` concerns itself only with data, while `PopForums` works entirely with business logic and defines interfaces used in the upstream projects. `PopForums.AzureKit` contains a number of items to facilitate using various Azure services.
+* The project files require an up-to-date version of Visual Studio 2017 or later. It also appears to build in Visual Studio for Mac and Jetbrains' Rider.
+* This project is built on ASP.NET Core v2.2.0.
+* The `PopForums.Web` project is the template to use to include the forum in your app. It references `PopForums.Mvc`, which contains all of the web app-specific code. `PopForums.Sql` concerns itself only with data, while `PopForums` works entirely with business logic and defines interfaces used in the upstream projects. `PopForums.AzureKit` contains a number of items to facilitate using various Azure services. `PopForums.AwsKit` contains an ElasticSearch implementation.
 * `PopForums.json`, in the root of the web project, is the basic configuration file for POP Forums. It works like any other config file in ASP.NET Core, so when you're running in Azure, you can use the colon notation in the App Service application settings to set these values (i.e., `PopForums:Cache:Seconds` as the key).
 ```js
 {
@@ -37,7 +37,8 @@ You'll need the following locally:
 		},
 		"Search": { // used for Azure Search in AzureKit
 			"Url": "popforumsdev",
-			"Key": "99011A70D3D50D251B0A6141A97B40E7"
+			"Key": "99011A70D3D50D251B0A6141A97B40E7",
+			"Provider": ""
 		}
 	}
 }
