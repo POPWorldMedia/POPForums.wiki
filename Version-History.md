@@ -2,6 +2,28 @@
 
 Here's a partial version history that shows how POP Forums has evolved over the years. It's fun to look back at some of the things we now take for granted in a forum app.
 
+## Version 15.0.0 (future)
+
+* General update of dependencies.
+* Rewrite of admin to use Vue.js. #120
+* Scaffolding for recording view data, correlating between users and topics (for future analytic use). #104
+* Optionally run background processes as Azure functions. #76
+* Social icons in profile. #119
+* Redis backplane for SingalR in multi-node hosting. #64
+* Migrated to Bootstrap v4.x. #94
+* Abandon decade-old constructors in models. #96
+* Remove first post preview from topic lists (no one used it). #97
+* Truncate error log instead of delete all. #103
+* Adopt Dapper usage in `PopForums.Sql` library. #105
+* Improve performance for IP history and security log. #106
+* Realign social links in profile to modern services. #107
+* Provide a standard way to fail distributed events. #117
+* Add support for ElasticSearch. #116
+* BUG: Over-zealous regex hangs unparse of client HTML. #118
+* BUG: Fix Favorite & Subscription Topic pages. #111
+* BUG: It's possible to submit empty posts with just returns. #82
+* BUG: TinyMCE is mangling hyperlinks. #125
+
 ## Version 14.1.0 (12/9/18)
 
 * Update to .Net Core v2.2.
