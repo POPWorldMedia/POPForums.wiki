@@ -23,6 +23,7 @@ Here's a partial version history that shows how POP Forums has evolved over the 
 * BUG: Fix Favorite & Subscription Topic pages. #111
 * BUG: It's possible to submit empty posts with just returns. #82
 * BUG: TinyMCE is mangling hyperlinks. #125
+* BUG: TinyMCE is inserting extra attributes in image tags, breaking parsing. #128
 
 ## Version 14.1.0 (12/9/18)
 
