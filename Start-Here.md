@@ -17,12 +17,27 @@ You'll need the following locally:
 * SQL Server Developer
 * Optionally, Docker if you intend to run Redis, ElasticSearch, etc.
 
+## Build vs. reference
+
+You should definitely get to know the installation information below to understand the project structure, but understand that you can also use POP Forums by way of Nuget and npm pagackage references. The [POPWorldMedia/POPForums.Sample](https://github.com/POPWorldMedia/POPForums.Sample) project shows how you can do this without having to build this project. The short story is this:
+* Reference `PopForums.Mvc` and `PopForums.Sql` from Nuget. If you want to use the scale-out kits, add those as well.
+* Reference `@popworldmedia/popforums` from npm.
+* Use gulp or some other package to copy or pack the various scripts and CSS. The sample project uses gulp and you can see how it's done in the gulpfile.js.
+* You'll need a layout view for the forum to live in.
+* Set up the various options in `Startup` as described in its comments and this documentation.
+* `PopForums.json` will have your forum configuration.
+* There is no package for the Azure Functions, because the SDK references are kind of whacked and it's currently hard to make them work from a shared library. However, you can deploy the project from this repo with ease given the tooling in VS or Azure DevOps Pipelines. Just be sure to set the right values up in the application configuration in the Azure portal.
+
+For the bleeding edge, latest build from master, the CI build packages can be obtained by a MyGet feed:
+* https://www.myget.org/F/popforums/api/v3/index.json
+
 ## Installation
 
 * Download the latest source code from GitHub. Build it.
 * The project files require an up-to-date version of Visual Studio 2017 or later. It also appears to build in Visual Studio for Mac and Jetbrains' Rider.
 * This project is built on ASP.NET Core v2.2.0. Make sure you have the required SDK installed.
 * The `PopForums.Web` project is the template to use to include the forum in your app. It references `PopForums.Mvc`, which contains all of the web app-specific code. `PopForums.Sql` concerns itself only with data, while `PopForums` works entirely with business logic and defines interfaces used in the upstream projects. `PopForums.AzureKit` contains a number of items to facilitate using various Azure services. `PopForums.AwsKit` contains an ElasticSearch implementation.
+* The `master` branch is using Azure Functions by default to run background processes. A recent build of Visual Studio 2019 probably has all of the SDK's and storage emulators in place to host these. If not, you can run the background things in-process by uncommenting `services.AddPopForumsBackgroundServices()` in `Starup` and commenting out or removing `services.AddPopForumsAzureFunctionsAndQueues()`.
 * `PopForums.json`, in the root of the web project, is the basic configuration file for POP Forums. It works like any other config file in ASP.NET Core, so when you're running in Azure, you can use the colon notation in the App Service application settings to set these values (i.e., `PopForums:Cache:Seconds` as the key).
 ```js
 {
@@ -71,21 +86,6 @@ Here’s what each field does:
 
 ## Integration
 
-The `PopForums.Web` project is the template you can use as the basis for your own POP Forums apps. The app uses the standard claims-based authentication, but it does not use Identity or Entity Framework. When you're logged in, you'll find the identity of the user on the User property of the controller as expected. The `PopForumsAuthorizationMiddleware` loads user and profile data into the request pipeline, so it can be loaded once and used throughout the request lifecycle.
+The `PopForums.Web` project is the template you can use as the basis for your own POP Forums apps. If you want to build via the most recent stable builds, the [POPWorldMedia/POPForums.Sample](https://github.com/POPWorldMedia/POPForums.Sample) project is an example of how to do that (see above). The app uses the standard claims-based authentication, but it does not use Identity or Entity Framework. When you're logged in, you'll find the identity of the user on the User property of the controller as expected. The `PopForumsAuthorizationMiddleware` loads user and profile data into the request pipeline, so it can be loaded once and used throughout the request lifecycle.
 
 Accessing the user data can be achieved via an instance of `IUserRetrievalShim`, which you can inject into your dependency chain. From a controller, simply call `_userRetrievalShim.GetUser(HttpContext)` to get the fully hydrated POP Forums `User`, or `_userRetrievalShim.GetProfile(HttpContext)` to get the profile. Under the hood, these are stored in the `Items` collection of the current `HttpContext`.
-
-### Integration via NuGet and npm
-
-If you're not interested in altering the app, you can also reference the compiled assemblies, including the MVC area compiled as a Razor Class Library. You'll still need the `Startup.cs` plumbing and script references, but it's less building.
-
-The CI build packages can be obtained by a MyGet feed:
-* https://www.myget.org/F/popforums/api/v3/index.json
-
-For release version packages instead of the CI build, you'll need the following packages from the production NuGet feed:
-* `PopForums.Mvc` - The MVC app (includes reference to the main `PopForums` package)
-* `PopForums.Sql` - The SQL Server data plumbing
-
-For the script, CSS and graphic assets, you'll need this npm package:
-* `@popworldmedia/popforums`
-Drill down into the package to find the folder with the script, CSS and assets and use your build automation to copy it to `webprojectname\wwwroot\lib\PopForums`.
