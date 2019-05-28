@@ -2,7 +2,7 @@
 
 Here's a partial version history that shows how POP Forums has evolved over the years. It's fun to look back at some of the things we now take for granted in a forum app.
 
-## Version 15.0.0 (future)
+## Version 15.0.0 (5/27/19)
 
 * General update of dependencies.
 * Rewrite of admin to use Vue.js. #120
