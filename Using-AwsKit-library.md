@@ -1,6 +1,6 @@
 # Using AwsKit library
 The `PopForums.AwsKit` library makes it possible to wire up the following scenarios:
-* Use ElasticSearch for search instead of the built-in search indexing.
+* Use ElasticSearch for search instead of the built-in search indexing. _Important: The client library referenced is designed to work against v6.x of ElasticSearch. v7.x is not compatible._
 
 You don't need to use the AwsKit components to run in AWS services. You also don't need to run in AWS to use ElasticSearch.
 
