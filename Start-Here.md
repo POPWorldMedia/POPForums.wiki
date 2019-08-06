@@ -27,6 +27,7 @@ You should definitely get to know the installation information below to understa
 * Set up the various options in `Startup` as described in its comments and this documentation.
 * `PopForums.json` will have your forum configuration.
 * There is no package for the Azure Functions, because the SDK references are kind of whacked and it's currently hard to make them work from a shared library. However, you can deploy the project from this repo with ease given the tooling in VS or Azure DevOps Pipelines. Just be sure to set the right values up in the application configuration in the Azure portal.
+* POP Forums uses ASP.NET Core Data Protection. Actually, the basic anti-forgery code baked into the framework does as well, so when you deploy, or swap deployment slots in Azure, you need to persist the underlying key somewhere. This is also true if you run multiple nodes (scale out). You can persist the underlying keys in a number of different ways (I prefer Azure Blob Storage). In your startup, in the `ConfigureServices()` method, use `services.AddDataProtection()` and the appropriate extension method. If you don't do this for multi-node, things like social logins and anti-forgery will fail and fill your error logs with stuff about broken things.
 
 For the bleeding edge, latest build from master, the CI build packages can be obtained by a MyGet feed:
 * https://www.myget.org/F/popforums/api/v3/index.json
