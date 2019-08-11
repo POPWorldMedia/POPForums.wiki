@@ -55,6 +55,15 @@ For the bleeding edge, latest build from master, the CI build packages can be ob
 			"Url": "popforumsdev",
 			"Key": "99011A70D3D50D251B0A6141A97B40E7",
 			"Provider": ""
+		},
+		"Queue": { // used for queues with Azure Functions
+			"ConnectionString": "UseDevelopmentStorage=true"
+		},
+		"LogTopicViews": true, // records topic views for future analytics
+		"ReCaptcha": { // Google ReCaptcha on signup (the key/secret below works on localhost)
+			"UseReCaptcha": true,
+			"SiteKey": "6Lc2drIUAAAAAPaa1iHozzu0Zt9rjCYHhjk4Jvtr",
+			"SecretKey": "6Lc2drIUAAAAADXBXpTjMp67L-T5HdLe7OoKlLrG"
 		}
 	}
 }
